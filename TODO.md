@@ -2,7 +2,7 @@
 
 - [x] Implementar o cálculo de risco.
 - [x] Criar servidor e interface.
-- [ ] Configurar CI/CD.
+- [x] Configurar CI/CD.
 - [ ] Dockerizar a aplicação.
 - [ ] Configurar alertas.
 - [ ] Escrever pelo menos cinco testes unitários.

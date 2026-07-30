@@ -35,7 +35,14 @@ O projeto usa somente módulos nativos do Node.js em produção.
 ## Verificações
 
 - Sintaxe: `npm run check`
+- Artefato publicável: `npm run build`
 - Testes: serão acrescentados na etapa específica da atividade
+
+## CI/CD
+
+O workflow `CI` verifica sintaxe e vulnerabilidades em todo push e em cada
+atualização de pull request. O workflow `CD` cria um artefato estático
+auditável e, após merge na `main`, publica a versão no GitHub Pages.
 
 ## Estrutura
 
