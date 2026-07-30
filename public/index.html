@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculadora educativa de risco cibernético para priorização de tratamentos."
+    />
+    <title>DevOps Security Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">DevOps · Segurança</p>
+        <h1>Calcule o risco antes que ele vire incidente.</h1>
+        <p>
+          Combine probabilidade, impacto e efetividade dos controles para obter
+          uma classificação de risco residual.
+        </p>
+      </header>
+
+      <section class="calculator" aria-labelledby="calculator-title">
+        <div class="calculator__intro">
+          <p class="eyebrow">Avaliação rápida</p>
+          <h2 id="calculator-title">Cenário analisado</h2>
+          <p>Use valores de 1 a 5 e informe a cobertura dos controles atuais.</p>
+        </div>
+
+        <form id="risk-form">
+          <label>
+            <span>Probabilidade</span>
+            <select id="likelihood" name="likelihood" required>
+              <option value="1">1 · Rara</option>
+              <option value="2">2 · Improvável</option>
+              <option value="3" selected>3 · Possível</option>
+              <option value="4">4 · Provável</option>
+              <option value="5">5 · Quase certa</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Impacto</span>
+            <select id="impact" name="impact" required>
+              <option value="1">1 · Insignificante</option>
+              <option value="2">2 · Baixo</option>
+              <option value="3" selected>3 · Moderado</option>
+              <option value="4">4 · Alto</option>
+              <option value="5">5 · Crítico</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>
+              Efetividade dos controles
+              <output id="control-output" for="controls">50%</output>
+            </span>
+            <input
+              id="controls"
+              name="controls"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value="50"
+              required
+            />
+          </label>
+
+          <button type="submit">Calcular risco residual</button>
+        </form>
+
+        <article id="result" class="result" aria-live="polite" hidden>
+          <div>
+            <span class="result__label">Pontuação</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span class="result__label">Classificação</span>
+            <strong id="level">—</strong>
+          </div>
+          <p id="recommendation"></p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>Projeto acadêmico de Pedro Gradowski Martins.</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
