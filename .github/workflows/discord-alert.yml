@@ -1,0 +1,114 @@
+name: Discord Alert
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-alert-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    name: Enviar alerta do commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Enviar mensagem para o Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          EVENT_NAME: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node <<'NODE'
+          const {
+            DISCORD_WEBHOOK_URL,
+            REPOSITORY,
+            COMMIT_SHA,
+            COMMIT_URL,
+            ACTOR,
+            EVENT_NAME,
+            BRANCH,
+            RUN_URL,
+          } = process.env
+
+          if (!DISCORD_WEBHOOK_URL) {
+            console.error('O secret DISCORD_WEBHOOK_URL não foi configurado.')
+            process.exit(1)
+          }
+
+          let endpoint
+          try {
+            endpoint = new URL(DISCORD_WEBHOOK_URL)
+          } catch {
+            console.error('O endereço do webhook é inválido.')
+            process.exit(1)
+          }
+
+          const allowedHosts = new Set(['discord.com', 'discordapp.com'])
+          if (
+            endpoint.protocol !== 'https:' ||
+            !allowedHosts.has(endpoint.hostname) ||
+            !endpoint.pathname.startsWith('/api/webhooks/')
+          ) {
+            console.error('O destino configurado não é um webhook do Discord.')
+            process.exit(1)
+          }
+
+          const payload = {
+            username: 'DevOps Security Lab',
+            allowed_mentions: { parse: [] },
+            embeds: [
+              {
+                title: 'Novo commit publicado na main',
+                url: COMMIT_URL,
+                description: `O repositório **${REPOSITORY}** recebeu uma atualização.`,
+                color: 2947457,
+                fields: [
+                  { name: 'Branch', value: BRANCH, inline: true },
+                  { name: 'Autor', value: ACTOR, inline: true },
+                  { name: 'Evento', value: EVENT_NAME, inline: true },
+                  {
+                    name: 'Commit',
+                    value: `[${COMMIT_SHA.slice(0, 7)}](${COMMIT_URL})`,
+                    inline: true,
+                  },
+                  { name: 'Workflow', value: `[Abrir execução](${RUN_URL})` },
+                ],
+                timestamp: new Date().toISOString(),
+              },
+            ],
+          }
+
+          let response
+          try {
+            response = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              redirect: 'error',
+              signal: AbortSignal.timeout(10_000),
+            })
+          } catch {
+            console.error('Não foi possível contatar o serviço de alertas.')
+            process.exit(1)
+          }
+
+          if (!response.ok) {
+            console.error(`O serviço de alertas respondeu com status ${response.status}.`)
+            process.exit(1)
+          }
+
+          console.log('Alerta enviado com sucesso.')
+          NODE
