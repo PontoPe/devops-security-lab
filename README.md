@@ -3,6 +3,61 @@
 Projeto acadêmico de **Pedro Gradowski Martins**, estudante de Análise e
 Desenvolvimento de Sistemas.
 
-Este repositório será desenvolvido de forma incremental para demonstrar Git,
-GitHub, integração contínua, entrega contínua, Docker, alertas e testes
-automatizados.
+O DevOps Security Lab é uma calculadora educativa de risco cibernético. Ela
+combina probabilidade, impacto e efetividade dos controles para estimar o risco
+residual e sugerir uma prioridade de tratamento.
+
+## Objetivo acadêmico
+
+O repositório foi criado para demonstrar, de forma incremental:
+
+- uso de branches, commits e pull requests;
+- integração e entrega contínuas com GitHub Actions;
+- execução em contêiner Docker;
+- alertas automáticos;
+- testes unitários executados em cada atualização de uma PR.
+
+## Requisitos
+
+- Node.js 24 ou superior
+- npm 11 ou superior
+
+O projeto usa somente módulos nativos do Node.js em produção.
+
+## Execução local
+
+1. Execute `npm install`.
+2. Execute `npm start`.
+3. Acesse `http://127.0.0.1:3000`.
+4. Para verificar a saúde do serviço, acesse
+   `http://127.0.0.1:3000/health`.
+
+## Verificações
+
+- Sintaxe: `npm run check`
+- Testes: serão acrescentados na etapa específica da atividade
+
+## Estrutura
+
+```text
+public/
+  app.js          Interação segura com a página
+  index.html      Interface da calculadora
+  risk.js         Regras puras de cálculo e classificação
+  styles.css      Identidade visual responsiva
+src/
+  server.js       Servidor HTTP com cabeçalhos de segurança
+```
+
+## Segurança
+
+- O servidor possui uma lista explícita de arquivos publicáveis.
+- Métodos HTTP não utilizados são bloqueados.
+- Cabeçalhos CSP, anti-enquadramento e `nosniff` são enviados por padrão.
+- Valores externos de host, porta e formulário passam por validação.
+- A interface usa `textContent` ao apresentar resultados.
+- Erros enviados ao cliente não expõem caminhos ou detalhes internos.
+
+## Autor
+
+Pedro Gradowski Martins — Análise e Desenvolvimento de Sistemas.
