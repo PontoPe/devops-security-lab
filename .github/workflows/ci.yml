@@ -39,3 +39,6 @@ jobs:
 
       - name: Auditar dependências
         run: npm audit --audit-level=high
+
+      - name: Validar imagem Docker
+        run: docker build --tag devops-security-lab:ci .

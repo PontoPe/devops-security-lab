@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+dist
+coverage
+evidencias
+entrega
+*.zip
+*.log
+.env
+.env.*
+README.md
+TODO.md
+LICENSE

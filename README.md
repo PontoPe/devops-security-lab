@@ -44,6 +44,19 @@ O workflow `CI` verifica sintaxe e vulnerabilidades em todo push e em cada
 atualização de pull request. O workflow `CD` cria um artefato estático
 auditável e, após merge na `main`, publica a versão no GitHub Pages.
 
+## Docker
+
+1. Crie a imagem com `docker build -t devops-security-lab:local .`.
+2. Inicie o contêiner com
+   `docker run --rm -d --name devops-security-lab -p 3000:3000 devops-security-lab:local`.
+3. Confirme a execução com `docker ps`.
+4. Acesse `http://localhost:3000`.
+5. Encerre com `docker stop devops-security-lab`.
+
+A imagem utiliza uma versão específica do Node.js Alpine, instala apenas
+dependências de produção e executa a aplicação com o usuário sem privilégios
+`node`.
+
 ## Estrutura
 
 ```text
