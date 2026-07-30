@@ -37,6 +37,9 @@ jobs:
       - name: Verificar sintaxe
         run: npm run check
 
+      - name: Executar testes unitários
+        run: npm test
+
       - name: Auditar dependências
         run: npm audit --audit-level=high
 
