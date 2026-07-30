@@ -48,6 +48,9 @@ O workflow `CI` verifica sintaxe e vulnerabilidades em todo push e em cada
 atualização de pull request. O workflow `CD` cria um artefato estático
 auditável e, após merge na `main`, publica a versão no GitHub Pages.
 
+- Aplicação publicada: <https://pontope.github.io/devops-security-lab/>
+- Repositório público: <https://github.com/PontoPe/devops-security-lab>
+
 ## Docker
 
 1. Crie a imagem com `docker build -t devops-security-lab:local .`.
@@ -69,6 +72,9 @@ O endereço do webhook deve ser armazenado no secret
 
 O script valida protocolo, domínio e formato do webhook antes do envio, bloqueia
 menções e utiliza somente metadados públicos do commit.
+
+O webhook está armazenado como secret do GitHub e publica no canal privado
+`#devops-alerts`, dentro do servidor `PUC DevOps Alerts`.
 
 ## Estrutura
 
