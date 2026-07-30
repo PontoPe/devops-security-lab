@@ -36,7 +36,11 @@ O projeto usa somente módulos nativos do Node.js em produção.
 
 - Sintaxe: `npm run check`
 - Artefato publicável: `npm run build`
-- Testes: serão acrescentados na etapa específica da atividade
+- Testes unitários: `npm test`
+
+Os testes cobrem cálculo, efeito dos controles, validação de entradas,
+classificação por faixas e recomendações. O workflow de CI executa a suíte em
+cada novo commit enviado a uma pull request.
 
 ## CI/CD
 
