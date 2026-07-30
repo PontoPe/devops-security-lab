@@ -57,6 +57,15 @@ A imagem utiliza uma versão específica do Node.js Alpine, instala apenas
 dependências de produção e executa a aplicação com o usuário sem privilégios
 `node`.
 
+## Alertas
+
+O workflow `Discord Alert` envia uma mensagem após cada push na branch `main`.
+O endereço do webhook deve ser armazenado no secret
+`DISCORD_WEBHOOK_URL`; ele nunca é incluído no código ou nos logs.
+
+O script valida protocolo, domínio e formato do webhook antes do envio, bloqueia
+menções e utiliza somente metadados públicos do commit.
+
 ## Estrutura
 
 ```text
